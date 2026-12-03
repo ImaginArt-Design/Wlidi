@@ -122,6 +122,7 @@ const DICT = {
 
     // Footer
     footerTribute: "🕊️ صدقة جارية لروح والدي العزيز رحمه الله — نسألكم الدعاء له بالرحمة والمغفرة والجنة.",
+    footerTagline: "مساعد الأساتذة الذكي لمسك نقط منظومة مسار المغربية",
     footerDevName: "Imagin'Art — عبد الغني لعبيدي",
     footerRights: "© 2026 Wlidi (وليدي) — جميع الحقوق محفوظة"
   },
@@ -243,6 +244,7 @@ const DICT = {
 
     // Footer
     footerTribute: "🕊️ En hommage à la mémoire de mon cher père — Qu'Allah lui accorde Sa miséricorde et Son vaste paradis.",
+    footerTagline: "Assistant vocal intelligent pour la saisie des notes Massar",
     footerDevName: "Imagin'Art — Laabidi Abdelghani",
     footerRights: "© 2026 Wlidi — Tous droits réservés"
   }
@@ -264,10 +266,13 @@ function applyLanguage(lang) {
     }
   });
 
-  // Mettre à jour l'intitulé du bouton de langue
+  // Mettre à jour l'intitulé du bouton de langue sans écraser l'icône SVG
   const langBtn = document.getElementById('btnLangToggle');
   if (langBtn) {
-    langBtn.innerHTML = `🌐 <span>${t.langBtn}</span>`;
+    const labelSpan = langBtn.querySelector('span');
+    if (labelSpan) {
+      labelSpan.textContent = t.langBtn;
+    }
   }
 }
 
@@ -282,14 +287,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Gestion Accordéon FAQ
-  const faqItems = document.querySelectorAll('.faq-item');
+  // 2. Gestion Accordéon FAQ (<details> accessible clavier)
+  const faqItems = document.querySelectorAll('details.faq-item');
   faqItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const isActive = item.classList.contains('active');
-      faqItems.forEach(i => i.classList.remove('active'));
-      if (!isActive) {
-        item.classList.add('active');
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach(other => {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
       }
     });
   });

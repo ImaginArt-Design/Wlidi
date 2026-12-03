@@ -4,8 +4,6 @@
 /* Conception : Imagin'Art — Laabidi Abdelghani                   */
 /* ============================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap');
-
 :root {
   --bg-base: #070d18;
   --bg-surface: #0f172a;
@@ -189,15 +187,27 @@ body::before {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  width: 38px;
-  height: 38px;
-  padding: 8px 7px;
+  width: 44px;
+  height: 44px;
+  padding: 10px 9px;
   cursor: pointer;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  transition: all 0.25s ease;
-  outline: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Accessibilité clavier : focus net sur tous les éléments interactifs */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+.ui-svg {
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 .btn-burger span {
@@ -229,8 +239,8 @@ body::before {
 }
 
 .btn-nav-download {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  color: #070d18;
   text-decoration: none;
   padding: 0.5rem 1.2rem;
   border-radius: var(--radius-sm);
@@ -280,9 +290,9 @@ body::before {
   font-size: clamp(1.75rem, 3.2vw, 2.85rem);
   font-weight: 900;
   line-height: 1.35;
-  margin-bottom: 1.4rem;
+  margin: 0 auto 1.4rem;
+  max-width: 980px;
   letter-spacing: -0.5px;
-  white-space: nowrap;
 }
 
 .hero-title .highlight {
@@ -311,8 +321,8 @@ body::before {
 }
 
 .btn-hero-primary {
-  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+  color: #070d18;
   text-decoration: none;
   padding: 1rem 2.2rem;
   border-radius: var(--radius-md);
@@ -322,18 +332,19 @@ body::before {
   align-items: center;
   gap: 0.75rem;
   box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.35),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2),
     0 10px 30px var(--primary-glow);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.btn-hero-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.45),
-    0 16px 36px var(--primary-glow);
+.btn-hero-primary:active,
+.btn-cta-download:active,
+.btn-nav-download:active,
+.btn-lang:active,
+.btn-burger:active {
+  transform: scale(0.97);
 }
 
 .btn-hero-secondary {
@@ -577,7 +588,7 @@ body::before {
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -643,6 +654,7 @@ body::before {
   border-radius: var(--radius-md);
   background: rgba(20, 184, 166, 0.12);
   border: 1px solid rgba(20, 184, 166, 0.3);
+  color: var(--primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -757,8 +769,8 @@ html[dir="ltr"] .comparison-table {
 }
 
 .btn-cta-download {
-  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+  color: #070d18;
   text-decoration: none;
   padding: 1.15rem 2.8rem;
   border-radius: var(--radius-md);
@@ -768,14 +780,9 @@ html[dir="ltr"] .comparison-table {
   align-items: center;
   gap: 0.85rem;
   box-shadow: 0 12px 35px var(--primary-glow);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   margin-bottom: 1.5rem;
-}
-
-.btn-cta-download:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 20px 45px var(--primary-glow);
 }
 
 .cta-meta-info {
@@ -1063,46 +1070,41 @@ html[dir="ltr"] .comparison-table {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.4rem 1.8rem;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.faq-item:hover {
-  border-color: rgba(20, 184, 166, 0.3);
-  background: var(--bg-card-hover);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .faq-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-primary);
   user-select: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
 }
 
 .faq-icon {
   font-size: 1.3rem;
   transition: transform 0.3s ease;
   color: var(--primary-light);
+  flex-shrink: 0;
 }
 
-.faq-item.active .faq-icon {
+.faq-item[open] .faq-icon {
   transform: rotate(45deg);
 }
 
 .faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease;
   color: var(--text-secondary);
   font-size: 0.98rem;
   line-height: 1.7;
-}
-
-.faq-item.active .faq-answer {
-  max-height: 250px;
   margin-top: 0.85rem;
 }
 
@@ -1112,7 +1114,7 @@ html[dir="ltr"] .comparison-table {
 .site-footer {
   background: #090e1a;
   border-top: 1px solid var(--border-subtle);
-  padding: 3.5rem 0 2rem;
+  padding: 3.5rem 0 calc(2rem + env(safe-area-inset-bottom));
   color: var(--text-muted);
   position: relative;
   z-index: 2;
@@ -1493,7 +1495,7 @@ html[dir="ltr"] .comparison-table {
 
   /* Footer Compact */
   .site-footer {
-    padding: 1.6rem 0 1rem;
+    padding: 1.6rem 0 calc(1rem + env(safe-area-inset-bottom));
   }
 
   .footer-top-strip {
@@ -1548,5 +1550,37 @@ html[dir="ltr"] .comparison-table {
   }
   .section-title {
     font-size: 1.25rem;
+  }
+}
+
+/* ============================================================== */
+/* HOVER DESKTOP UNIQUEMENT & ACCESSIBILITÉ MOUVEMENT             */
+/* ============================================================== */
+@media (hover: hover) {
+  .btn-hero-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      0 16px 36px var(--primary-glow);
+  }
+  .btn-cta-download:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 20px 45px var(--primary-glow);
+  }
+  .faq-item:hover {
+    border-color: rgba(20, 184, 166, 0.3);
+    background: var(--bg-card-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .step-badge-num.pulse {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
   }
 }
