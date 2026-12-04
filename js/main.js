@@ -1,26 +1,24 @@
 /**
  * Wlidi (وليدي) — Script Officiel du Site Vitrine
- * Gestion bilingue (Arabe / Français), FAQ interactive et interactions fluides
+ * Gestion bilingue (Arabe / Français), Simulateur de dictée Massar & FAQ interactive
  * Auteur : Imagin'Art — Laabidi Abdelghani
  */
 
 const DICT = {
   ar: {
     // Navigation
+    navDemo: "التجربة الحية",
     navFeatures: "المميزات",
     navSteps: "كيف يعمل",
-    navDemo: "فيديو توضيحي",
     navMassar: "التوافق مع مسار",
-    navDownload: "تحميل البرنامج (550 Ko)",
     langBtn: "Français",
 
     // Hero
-    heroPill: "🕊️ صدقة جارية لروح والدي العزيز رحمه الله — تطبيق مجاني 100% للأساتذة الكرام",
+    heroPill: "صدقة جارية لروح والدي العزيز رحمه الله — تطبيق مجاني 100% للأساتذة الكرام",
     heroTitlePrefix: "أسرع وأذكى طريقة",
-    heroTitleHighlight: "لمسك نقط مسار بالصوت 🎙️",
+    heroTitleHighlight: "لمسك نقط مسار بالصوت",
     heroDesc: "قل وداعاً لإدخال النقط اليدوي المرهق رقماً برقم. افتح ملف إكسيل مسار، وانطق أسماء التلاميذ ونقطهم بالدارجة أو العربية الفصحى، ليقوم \"وليدي\" بمطابقة الأسماء وتسجيل النقط فورياً بدقة 100%.",
     btnDownloadHero: "تحميل برنامج وليدي مجاناً (Wlidi.zip)",
-    btnDemoHero: "مشاهدة العرض التوضيحي ▶️",
     badgeOffline: "يعمل 100% بدون إنترنت",
     badgePortable: "برنامج محمول خفيف (550 Ko)",
     badgeMassar: "متوافق 100% مع إكسيل مسار",
@@ -33,10 +31,21 @@ const DICT = {
     massarTag2: "حفظ المعرفات وورقة Data",
     massarTag3: "معالجة الغياب (غائب = 0)",
 
-    // Video Section
-    videoBadge: "تجربة حية وسريعة",
-    videoTitle: "شاهد كيف يملأ وليدي قسماً كاملاً في دقيقتين فقط",
-    videoSub: "تسجيل حقيقي لشاشة البرنامج أثناء إملاء النقط ومطابقة الأسماء بالدارجة المغربية.",
+    // Simulateur interactif (#demo)
+    demoBadge: "تجربة تفاعلية فورية",
+    demoTitle: "شاهد كيف يفهم وليدي الدارجة والنقط قبل التحميل",
+    demoSub: "اختر جملة صوتية من الأمثلة أسفله لمعاينة مطابقة الاسم وتسجيل النقطة في جدول القسم.",
+    demoBtn1: "« العلمي يوسف 15.25 (خمسطاش وخمسة وعشرين) »",
+    demoBtn2: "« سلمى بناني 17.75 (سبعطاش وخمسة وسبعين) »",
+    demoBtn3: "« أمين الإدريسي 12.50 (طناش وخمسين / ونص) »",
+    demoBtn4: "« حسام التازي غايب »",
+    demoPromptLabel: "النص الملتقط صوتياً :",
+    demoColCode: "رقم مسار",
+    demoColName: "إسم التلميذ",
+    demoColNote: "النقطة الحالية (/20)",
+    demoColStatus: "الوضعية (الحضور)",
+    demoStatusWait: "في انتظار النقط",
+    demoStatusPresent: "حاضر • مسجّلة",
 
     // Steps
     stepsBadge: "بساطة وسرعة فائقة",
@@ -66,26 +75,6 @@ const DICT = {
     feat6Title: "أمان تام وخصوصية 100%",
     feat6Desc: "يعمل محلياً على جهازك دون اتصال بالسيرفرات ودون تسريب لأي معطيات شخصية أو نقط للتلاميذ.",
 
-    // Comparison
-    compBadge: "مقارنة حقيقية",
-    compTitle: "الطريقة اليدوية التقليدية مقابل برنامج وليدي",
-    compSub: "فرق شاسع في الوقت والجهد وراحة البال.",
-    thCriteria: "المعيار",
-    thManual: "الإدخال اليدوي المعتاد",
-    thWlidi: "برنامج وليدي (Wlidi)",
-    compRow1Crit: "سرعة مسك نقط القسم",
-    compRow1Manual: "من 25 إلى 45 دقيقة لكل قسم مع إجهاد العين",
-    compRow1Wlidi: "أقل من 3 دقائق بالصوت مع استرخاء تام",
-    compRow2Crit: "خطر الخطأ في سطر التلميذ",
-    compRow2Manual: "وارد جداً بسبب تشابه الخانات والأرقام",
-    compRow2Wlidi: "شبه معدوم (مطابقة صوتية دقيقة لاسم التلميذ)",
-    compRow3Crit: "التثبيت والتعقيد التقني",
-    compRow3Manual: "يحتاج برامج مساعدة ونسخ مختلفة",
-    compRow3Wlidi: "ملف محمول واحد (550 Ko) ينطلق فوراً",
-    compRow4Crit: "التكلفة",
-    compRow4Manual: "تطبيقات مدفوعة أو إعلانات مزعجة",
-    compRow4Wlidi: "مجاني 100% مدى الحياة (صدقة جارية)",
-
     // Download CTA
     ctaTitle: "ابدأ مسك النقط بذكاء وراحة الآن",
     ctaDesc: "حمّل البرنامج في ثانية واحدة، بدون تثبيت ولا إعدادات معقدة. افتحه واستمتع بتجربة إدخال سريعة وممتعة.",
@@ -96,7 +85,7 @@ const DICT = {
     ctaMeta4: "خالٍ تماماً من الإعلانات",
 
     // SmartScreen Reassurance Guide
-    smartscreenBadge: "🛡️ خطوة سريعة وبسيطة عند التشغيل لأول مرة (في ثانيتين)",
+    smartscreenBadge: "خطوة سريعة وبسيطة عند التشغيل لأول مرة (في ثانيتين)",
     smartscreenTitle: "هل ظهرت لك شاشة الحماية الزرقاء من ويندوز ؟",
     smartscreenDesc: "نظراً لأن برنامج \"وليدي\" جديد وخفيف وبدون تثبيت، قد يعرض نظام ويندوز تنبيهاً أمنياً روتينياً (SmartScreen). هذا أمر طبيعي وآمن 100%، يمكنك تشغيله في خطوتين :",
     smartscreenStep1Title: "الخطوة الأولى :",
@@ -106,7 +95,7 @@ const DICT = {
     smartscreenG1: "برنامج سليم 100% ومفحوص تماماً ضد الفيروسات",
     smartscreenG2: "يعمل محلياً بدون إنترنت ولا يطلب صلاحيات المدير (Admin)",
     smartscreenImgTag: "شكل رسالة ويندوز عند فتح البرنامج لأول مرة",
-    smartscreenImgPill: "اضغط على الزر الأبيض المشار إليه « تشغيل على أي حال » (Run anyway)",
+    smartscreenImgPill: "اضغط على الزر الأبيض « تشغيل على أي حال » (Run anyway)",
 
     // FAQ
     faqBadge: "الأسئلة الشائعة",
@@ -121,7 +110,7 @@ const DICT = {
     faqA4: "هذا إجراء أمان روتيني من مايكروسوفت لأي تطبيق جديد. اضغط ببساطة على 'مزيد من المعلومات' (More info / Informations complémentaires) ثم 'تشغيل على أي حال' (Run anyway / Exécuter quand même). البرنامج سليم 100%، محمول ولا يتطلب أي تثبيت.",
 
     // Footer
-    footerTribute: "🕊️ صدقة جارية لروح والدي العزيز رحمه الله — نسألكم الدعاء له بالرحمة والمغفرة والجنة.",
+    footerTribute: "صدقة جارية لروح والدي العزيز رحمه الله — نسألكم الدعاء له بالرحمة والمغفرة والجنة.",
     footerTagline: "مساعد الأساتذة الذكي لمسك نقط منظومة مسار المغربية",
     footerDevName: "Imagin'Art — عبد الغني لعبيدي",
     footerRights: "© 2026 Wlidi (وليدي) — جميع الحقوق محفوظة"
@@ -129,20 +118,18 @@ const DICT = {
 
   fr: {
     // Navigation
+    navDemo: "Aperçu en direct",
     navFeatures: "Fonctionnalités",
     navSteps: "Comment ça marche",
-    navDemo: "Démo Vidéo",
     navMassar: "Compatibilité Massar",
-    navDownload: "Télécharger (550 Ko)",
     langBtn: "العربية",
 
     // Hero
-    heroPill: "🕊️ En hommage à la mémoire de mon cher père — Outil 100% gratuit pour les enseignants",
+    heroPill: "En hommage à la mémoire de mon cher père — Outil 100% gratuit pour les enseignants",
     heroTitlePrefix: "La méthode la plus rapide",
-    heroTitleHighlight: "pour saisir vos notes Massar à la voix 🎙️",
+    heroTitleHighlight: "pour saisir vos notes Massar à la voix",
     heroDesc: "Dites adieu à la saisie manuelle fastidieuse note par note. Ouvrez votre fichier Excel Massar, dictez les noms et les notes en Darija ou en Français, et laissez Wlidi attribuer les notes en quelques secondes avec une précision chirurgicale.",
     btnDownloadHero: "Télécharger Wlidi Gratuitement (Wlidi.zip)",
-    btnDemoHero: "Voir la démonstration vidéo ▶️",
     badgeOffline: "100% Hors-ligne",
     badgePortable: "Portable ultra-léger (550 Ko)",
     badgeMassar: "100% Conforme Excel Massar",
@@ -155,10 +142,21 @@ const DICT = {
     massarTag2: "Préserve les UUID et la feuille Data",
     massarTag3: "Gestion de l'absence (Absent = 0)",
 
-    // Video Section
-    videoBadge: "Démonstration réelle",
-    videoTitle: "Regardez Wlidi noter une classe complète en 2 minutes",
-    videoSub: "Enregistrement direct du logiciel lors de la dictée vocale et de la mise à jour des notes.",
+    // Simulateur interactif (#demo)
+    demoBadge: "Démonstration interactive",
+    demoTitle: "Testez comment Wlidi comprend la Darija avant de télécharger",
+    demoSub: "Cliquez sur un exemple de dictée ci-dessous pour voir l'attribution instantanée de la note dans le tableau.",
+    demoBtn1: "« Alami Youssef 15.25 (khmstach w khamssa w 3achrin) »",
+    demoBtn2: "« Salma Bennani 17.75 (sb3tach w khamssa w seb3in) »",
+    demoBtn3: "« Amine El Idrissi 12.50 (tnach w noss / khamsin) »",
+    demoBtn4: "« Houssam Tazi ghayeb (absent) »",
+    demoPromptLabel: "Voix détectée :",
+    demoColCode: "Code Massar",
+    demoColName: "Nom de l'élève",
+    demoColNote: "Note actuelle (/20)",
+    demoColStatus: "Statut (Présence)",
+    demoStatusWait: "En attente",
+    demoStatusPresent: "Présent • Enregistrée",
 
     // Steps
     stepsBadge: "Simplicité & Rapidité",
@@ -188,26 +186,6 @@ const DICT = {
     feat6Title: "Sécurité & Confidentialité absolue",
     feat6Desc: "Fonctionne 100% en local sur votre ordinateur sans aucune fuite de données d'élèves sur internet.",
 
-    // Comparison
-    compBadge: "Comparatif concret",
-    compTitle: "Saisie Manuelle Traditionnelle vs Wlidi",
-    compSub: "Une différence monumentale en temps, effort et sérénité.",
-    thCriteria: "Critère",
-    thManual: "Saisie manuelle classique",
-    thWlidi: "Avec Wlidi",
-    compRow1Crit: "Temps pour une classe",
-    compRow1Manual: "25 à 45 minutes avec fatigue des yeux",
-    compRow1Wlidi: "Moins de 3 minutes à la voix sans stress",
-    compRow2Crit: "Risque de décalage de ligne",
-    compRow2Manual: "Très fréquent à cause des petites cellules",
-    compRow2Wlidi: "Quasi nul (reconnaissance du nom de l'élève)",
-    compRow3Crit: "Installation & Prérequis",
-    compRow3Manual: "Logiciels lourds ou dépendances",
-    compRow3Wlidi: "Un seul fichier portable (550 Ko) direct",
-    compRow4Crit: "Coût",
-    compRow4Manual: "Payant ou saturé de publicités",
-    compRow4Wlidi: "100% Gratuit à vie (Sadaqa Jaria)",
-
     // Download CTA
     ctaTitle: "Commencez dès aujourd'hui avec Wlidi",
     ctaDesc: "Téléchargez le logiciel en 1 seconde. Sans installation, sans configuration. Décompressez et profitez de la saisie vocale.",
@@ -218,7 +196,7 @@ const DICT = {
     ctaMeta4: "Garanti sans publicité",
 
     // SmartScreen Reassurance Guide
-    smartscreenBadge: "🛡️ Étape simple lors de la première ouverture (en 2 secondes)",
+    smartscreenBadge: "Étape simple lors de la première ouverture (en 2 secondes)",
     smartscreenTitle: "L'écran bleu de protection Windows apparaît ?",
     smartscreenDesc: "Comme Wlidi est un outil récent et portable sans installation, Windows peut afficher un écran de sécurité standard (SmartScreen). C'est normal et 100% sûr, lancez-le en 2 clics :",
     smartscreenStep1Title: "Étape 1 :",
@@ -243,54 +221,147 @@ const DICT = {
     faqA4: "C'est une protection normale de Microsoft pour tout nouveau logiciel. Cliquez simplement sur 'Informations complémentaires' puis sur 'Exécuter quand même'. Wlidi est 100% propre, garanti sans virus et sans installation.",
 
     // Footer
-    footerTribute: "🕊️ En hommage à la mémoire de mon cher père — Qu'Allah lui accorde Sa miséricorde et Son vaste paradis.",
+    footerTribute: "En hommage à la mémoire de mon cher père — Qu'Allah lui accorde Sa miséricorde et Son vaste paradis.",
     footerTagline: "Assistant vocal intelligent pour la saisie des notes Massar",
     footerDevName: "Imagin'Art — Laabidi Abdelghani",
     footerRights: "© 2026 Wlidi — Tous droits réservés"
   }
 };
 
-let currentLang = 'ar';
+const DEMO_SAMPLES = [
+  {
+    row: 0,
+    code: "D138492014",
+    note: "15.25",
+    badgeClass: "demo-badge-ok",
+    ar: { prompt: "« العلمي يوسف 15.25 (خمسطاش وخمسة وعشرين) »", status: "حاضر • مسجّلة" },
+    fr: { prompt: "« Alami Youssef 15.25 (khmstach w khamssa w 3achrin) »", status: "Présent • Enregistrée" }
+  },
+  {
+    row: 1,
+    code: "D138492019",
+    note: "17.75",
+    badgeClass: "demo-badge-ok",
+    ar: { prompt: "« سلمى بناني 17.75 (سبعطاش وخمسة وسبعين) »", status: "حاضر • مسجّلة" },
+    fr: { prompt: "« Salma Bennani 17.75 (sb3tach w khamssa w seb3in) »", status: "Présent • Enregistrée" }
+  },
+  {
+    row: 2,
+    code: "D138492027",
+    note: "12.50",
+    badgeClass: "demo-badge-ok",
+    ar: { prompt: "« أمين الإدريسي 12.50 (طناش وخمسين / ونص) »", status: "حاضر • مسجّلة" },
+    fr: { prompt: "« Amine El Idrissi 12.50 (tnach w noss / khamsin) »", status: "Présent • Enregistrée" }
+  },
+  {
+    row: 3,
+    code: "D138492031",
+    note: "0",
+    badgeClass: "demo-badge-abs",
+    ar: { prompt: "« حسام التازي غايب »", status: "غائب (0)" },
+    fr: { prompt: "« Houssam Tazi ghayeb (absent) »", status: "Absent (0)" }
+  }
+];
+
+const DEMO_NAMES = [
+  { ar: "العلمي يوسف", fr: "Alami Youssef" },
+  { ar: "سلمى بناني", fr: "Salma Bennani" },
+  { ar: "أمين الإدريسي", fr: "Amine El Idrissi" },
+  { ar: "حسام التازي", fr: "Houssam Tazi" }
+];
+
+let currentLang = "ar";
+let activeDemoIndex = 0;
+
+function renderDemoState() {
+  const chips = document.querySelectorAll(".demo-chip");
+  const transcriptEl = document.getElementById("demoTranscriptText");
+  const rows = document.querySelectorAll("#demoTableBody tr");
+  const sample = DEMO_SAMPLES[activeDemoIndex];
+  const waitText = DICT[currentLang].demoStatusWait;
+
+  chips.forEach((chip, idx) => {
+    const selected = idx === activeDemoIndex;
+    chip.classList.toggle("is-active", selected);
+    chip.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+
+  if (transcriptEl && sample) {
+    transcriptEl.textContent = sample[currentLang].prompt;
+  }
+
+  rows.forEach((tr, idx) => {
+    const cells = tr.querySelectorAll("td");
+    if (cells.length < 4) return;
+    cells[1].textContent = DEMO_NAMES[idx][currentLang];
+    const isActiveRow = idx === activeDemoIndex;
+    tr.classList.toggle("is-highlighted", isActiveRow);
+
+    if (isActiveRow) {
+      cells[2].textContent = sample.note;
+      cells[3].innerHTML = `<span class="${sample.badgeClass}">${sample[currentLang].status}</span>`;
+    } else {
+      cells[2].textContent = "—";
+      cells[3].innerHTML = `<span class="demo-badge-idle">${waitText}</span>`;
+    }
+  });
+}
 
 function applyLanguage(lang) {
-  currentLang = lang;
-  const isAr = lang === 'ar';
-  document.documentElement.lang = lang;
-  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  currentLang = lang === "fr" ? "fr" : "ar";
+  const isAr = currentLang === "ar";
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
 
-  const t = DICT[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
+  const t = DICT[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
     if (t[key]) {
       el.innerHTML = t[key];
     }
   });
 
-  // Mettre à jour l'intitulé du bouton de langue sans écraser l'icône SVG
-  const langBtn = document.getElementById('btnLangToggle');
+  const langBtn = document.getElementById("btnLangToggle");
   if (langBtn) {
-    const labelSpan = langBtn.querySelector('span');
+    const labelSpan = langBtn.querySelector("span");
     if (labelSpan) {
       labelSpan.textContent = t.langBtn;
     }
   }
+
+  try {
+    localStorage.setItem("wlidi_lang", currentLang);
+  } catch (e) {
+    // Stockage local indisponible
+  }
+
+  renderDemoState();
 }
 
-// Initialisation au chargement
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   // 1. Bouton de bascule de langue
-  const langBtn = document.getElementById('btnLangToggle');
+  const langBtn = document.getElementById("btnLangToggle");
   if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'ar' ? 'fr' : 'ar';
-      applyLanguage(nextLang);
+    langBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "fr" : "ar");
     });
   }
 
-  // 2. Gestion Accordéon FAQ (<details> accessible clavier)
-  const faqItems = document.querySelectorAll('details.faq-item');
+  // 2. Exemples interactifs du simulateur de dictée
+  document.querySelectorAll(".demo-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const idx = parseInt(chip.getAttribute("data-demo-index"), 10);
+      if (!Number.isNaN(idx) && DEMO_SAMPLES[idx]) {
+        activeDemoIndex = idx;
+        renderDemoState();
+      }
+    });
+  });
+
+  // 3. Accordéon FAQ (<details> accessible clavier)
+  const faqItems = document.querySelectorAll("details.faq-item");
   faqItems.forEach(item => {
-    item.addEventListener('toggle', () => {
+    item.addEventListener("toggle", () => {
       if (item.open) {
         faqItems.forEach(other => {
           if (other !== item && other.open) {
@@ -301,49 +372,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Effet Header Sticky au défilement
-  const navbar = document.querySelector('.navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.45)';
-      navbar.style.borderBottomColor = 'rgba(20, 184, 166, 0.25)';
-    } else {
-      navbar.style.boxShadow = 'none';
-      navbar.style.borderBottomColor = 'var(--border-subtle)';
-    }
-  });
+  // 4. Effet Header Sticky au défilement
+  const navbar = document.querySelector(".navbar");
+  if (navbar) {
+    const syncScrollState = () => {
+      navbar.classList.toggle("is-scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    syncScrollState();
+  }
 
-  // 4. Menu Burger Mobile (Sandwich)
-  const btnBurger = document.getElementById('btnBurger');
-  const navLinks = document.getElementById('navLinks');
+  // 5. Menu Burger Mobile
+  const btnBurger = document.getElementById("btnBurger");
+  const navLinks = document.getElementById("navLinks");
 
   if (btnBurger && navLinks) {
-    btnBurger.addEventListener('click', (e) => {
+    const closeMenu = () => {
+      navLinks.classList.remove("is-open");
+      btnBurger.classList.remove("is-open");
+      btnBurger.setAttribute("aria-expanded", "false");
+    };
+
+    btnBurger.addEventListener("click", e => {
       e.stopPropagation();
-      const isOpen = navLinks.classList.toggle('is-open');
-      btnBurger.classList.toggle('is-open', isOpen);
-      btnBurger.setAttribute('aria-expanded', isOpen);
+      const isOpen = navLinks.classList.toggle("is-open");
+      btnBurger.classList.toggle("is-open", isOpen);
+      btnBurger.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
-    // Fermer le menu au clic sur un lien du menu
-    navLinks.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('is-open');
-        btnBurger.classList.remove('is-open');
-        btnBurger.setAttribute('aria-expanded', 'false');
-      });
+    navLinks.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", closeMenu);
     });
 
-    // Fermer le menu si on clique n'importe où en dehors
-    document.addEventListener('click', (e) => {
+    document.addEventListener("click", e => {
       if (!navLinks.contains(e.target) && !btnBurger.contains(e.target)) {
-        navLinks.classList.remove('is-open');
-        btnBurger.classList.remove('is-open');
-        btnBurger.setAttribute('aria-expanded', 'false');
+        closeMenu();
       }
     });
   }
 
-  // Appliquer la langue par défaut (Arabe)
-  applyLanguage('ar');
+  // Appliquer la langue mémorisée ou Arabe par défaut
+  let savedLang = "ar";
+  try {
+    const stored = localStorage.getItem("wlidi_lang");
+    if (stored === "fr" || stored === "ar") {
+      savedLang = stored;
+    }
+  } catch (e) {
+    savedLang = "ar";
+  }
+  applyLanguage(savedLang);
 });

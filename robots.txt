@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wlidi.imaginart-design.com/sitemap.xml
